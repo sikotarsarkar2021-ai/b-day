@@ -3,135 +3,173 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Happy Birthday VEERU ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sister Birthday ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
 <style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+*{margin:0;padding:0;box-sizing:border-box}
+
+body{
+ background:linear-gradient(135deg,#ffb6d9,#ffe6f2);
+ font-family:Poppins,sans-serif;
+ min-height:100vh;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ padding:20px;
+ overflow-x:hidden;
 }
 
-body {
-    background: linear-gradient(135deg, #10001f, #360047, #080018);
-    color: white;
-    font-family: Arial, sans-serif;
-    text-align: center;
-    min-height: 100vh;
-    overflow: hidden;
+.wrapper{
+ width:100%;
+ max-width:420px;
+ text-align:center;
 }
 
-.container {
-    padding: 100px 20px;
+.title{
+ font-family:'Dancing Script',cursive;
+ font-size:48px;
+ color:#e60073;
+ animation:glow 2s infinite alternate;
 }
 
-.heart {
-    font-size: 80px;
-    animation: heartbeat 1s infinite;
+@keyframes glow{
+ to{text-shadow:0 0 20px #ff1493}
 }
 
-h1 {
-    color: #ff70c8;
-    font-size: 38px;
-    margin: 25px 0;
-    text-shadow: 0 0 20px #ff00aa;
+.flag{
+ font-size:40px;
+ animation:wave 2s infinite alternate;
 }
 
-h2 {
-    color: #ffd700;
-    margin-bottom: 25px;
+@keyframes wave{
+ to{transform:rotate(12deg) translateY(-10px)}
 }
 
-p {
-    font-size: 18px;
-    line-height: 1.8;
-    color: #ffe8f7;
+h2{
+ color:#d60067;
+ margin:15px;
 }
 
-button {
-    margin-top: 30px;
-    padding: 15px 30px;
-    border: none;
-    border-radius: 30px;
-    background: #ff168f;
-    color: white;
-    font-size: 18px;
-    cursor: pointer;
+.cake{
+ font-size:90px;
+ margin:20px;
+ animation:bounce 2s infinite;
 }
 
-.butterfly {
-    position: absolute;
-    font-size: 35px;
-    animation: fly 7s infinite linear;
+@keyframes bounce{
+ 50%{transform:translateY(-15px) rotateY(180deg)}
 }
 
-@keyframes heartbeat {
-    50% { transform: scale(1.3); }
+button{
+ background:#e60073;
+ color:white;
+ border:none;
+ padding:14px 25px;
+ border-radius:30px;
+ font-size:16px;
+ cursor:pointer;
+ box-shadow:0 5px 15px #ff80b5;
 }
 
-@keyframes fly {
-    0% { left: -10%; top: 80%; }
-    50% { top: 20%; }
-    100% { left: 110%; top: 60%; }
+button:hover{transform:scale(1.08)}
+
+.card{
+ display:none;
+ background:white;
+ color:#444;
+ padding:25px;
+ margin-top:25px;
+ border-radius:20px;
+ box-shadow:0 10px 30px #d66a9e;
+ animation:open 1s ease;
 }
 
-#message {
-    display: none;
-    margin-top: 25px;
-    color: #ffb6e6;
-    font-size: 20px;
+@keyframes open{
+ from{transform:scale(.5);opacity:0}
+ to{transform:scale(1);opacity:1}
 }
 
+.card h2{
+ font-family:'Dancing Script',cursive;
+ font-size:32px;
+}
+
+.card p{
+ line-height:1.8;
+ font-size:14px;
+}
+
+.heart{
+ position:fixed;
+ bottom:-30px;
+ animation:fly 6s linear infinite;
+ pointer-events:none;
+}
+
+@keyframes fly{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
 </style>
 </head>
 
 <body>
 
-<div class="butterfly">🦋</div>
+<div class="wrapper">
 
-<div class="container">
+<div class="flag">🎈 🎀 🎈</div>
 
-    <div class="heart">❤️</div>
+<h1 class="title">Happy Birthday</h1>
 
-    <h1>Happy Birthday!</h1>
+<h2>My Sweet Sister ❤️</h2>
 
-    <h2>🎂 VEEU BHAI 🎂</h2>
+<div class="cake">🎂</div>
 
-    <p>
-        Dear Veeu Bhai ❤️<br>
-        May your life always be full of happiness,<br>
-        success, love and beautiful memories.<br>
-        Keep smiling and keep shining! ✨
-    </p>
+<p>Today is your special day! 🥰</p>
 
-    <button onclick="showWish()">
-        Open Your Surprise 🎁
-    </button>
+<button onclick="openLetter()">
+💌 Open Your Letter
+</button>
 
-    <div id="message">
-        🎉 Happy Birthday Veeu Bhai! 🎉<br>
-        You are special. Stay blessed forever! ❤️🦋
-    </div>
+<div class="card" id="letter">
+<h2>To My Sister ❤️</h2>
+
+<p>
+Happy Birthday! 🥳🎂
+
+You are my happiness and my best friend.
+Thank you for always being a special part
+of my life.
+
+Keep smiling, keep shining and
+never stop being crazy! 😂
+
+May all your dreams come true.
+
+I Love You So Much! ❤️
+</p>
+
+<h2>🎉 Happy Birthday 🎉</h2>
+</div>
 
 </div>
 
 <script>
-function showWish() {
-    document.getElementById("message").style.display = "block";
-
-    for(let i = 0; i < 40; i++) {
-        let heart = document.createElement("div");
-        heart.innerHTML = "💖";
-        heart.style.position = "absolute";
-        heart.style.left = Math.random() * 100 + "vw";
-        heart.style.top = Math.random() * 100 + "vh";
-        heart.style.fontSize = "25px";
-        document.body.appendChild(heart);
-
-        setTimeout(() => heart.remove(), 2500);
-    }
+function openLetter(){
+ document.getElementById("letter").style.display="block";
 }
+
+setInterval(()=>{
+ let h=document.createElement("div");
+ h.className="heart";
+ h.innerHTML=["❤️","💕","💖","🌸"][Math.floor(Math.random()*4)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize="25px";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),6000);
+},500);
 </script>
 
 </body>
